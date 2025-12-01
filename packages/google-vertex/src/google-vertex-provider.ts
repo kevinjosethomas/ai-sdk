@@ -36,6 +36,11 @@ Creates a model for image generation.
    */
   imageModel(modelId: GoogleVertexImageModelId): ImageModelV3;
 
+  /**
+   * @deprecated Use `embeddingModel()` instead.
+   */
+  textEmbeddingModel(modelId: GoogleVertexEmbeddingModelId): EmbeddingModelV3<string>;
+
   tools: typeof googleVertexTools;
 }
 
@@ -162,6 +167,7 @@ export function createVertex(
   provider.specificationVersion = 'v3' as const;
   provider.languageModel = createChatModel;
   provider.embeddingModel = createEmbeddingModel;
+  provider.textEmbeddingModel = createEmbeddingModel; // deprecated
   provider.image = createImageModel;
   provider.imageModel = createImageModel;
   provider.tools = googleVertexTools;

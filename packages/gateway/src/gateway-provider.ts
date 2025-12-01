@@ -53,6 +53,11 @@ Creates a model for generating text embeddings.
   embeddingModel(modelId: GatewayEmbeddingModelId): EmbeddingModelV3;
 
   /**
+   * @deprecated Use `embeddingModel()` instead.
+   */
+  textEmbeddingModel(modelId: GatewayEmbeddingModelId): EmbeddingModelV3;
+
+  /**
 Creates a model for generating images.
 */
   imageModel(modelId: GatewayImageModelId): ImageModelV3;
@@ -232,6 +237,16 @@ export function createGatewayProvider(
   };
   provider.languageModel = createLanguageModel;
   provider.embeddingModel = (modelId: GatewayEmbeddingModelId) => {
+    return new GatewayEmbeddingModel(modelId, {
+      provider: 'gateway',
+      baseURL,
+      headers: getHeaders,
+      fetch: options.fetch,
+      o11yHeaders: createO11yHeaders(),
+    });
+  };
+  provider.textEmbeddingModel = (modelId: GatewayEmbeddingModelId) => {
+    // deprecated
     return new GatewayEmbeddingModel(modelId, {
       provider: 'gateway',
       baseURL,
